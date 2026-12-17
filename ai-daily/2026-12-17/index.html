@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-17</title>
+<meta name="description" content="2026-12-17 AI 日报：Qwen Code 只读规划、Gemini 全双工语音、硬件控制标准、插件 Hooks、技能签名分发与滚动验证研究等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-17">
+<meta property="og:description" content="2026-12-17 AI 日报：Qwen Code 只读规划、Gemini 全双工语音、硬件控制标准、插件 Hooks、技能签名分发与滚动验证研究等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-17/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-17/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-17</h1>
+<p class="meta">2026-12-17 · 共 7 条 · 优先近 24 小时，补充近 72 小时材料；事件日期按来源标注，论文提交日期为 UTC。事实依据已读取的官方正文、发布记录或论文；厂商能力与测试结果未经本站复测，阅读建议不代表已验证收益。</p>
+<div class="item"><div class="title">1. Qwen Code 0.30.5 遇到范围不清的需求，可先进入只读规划</div><div class="fact">12 月 17 日，Qwen Code 发布 0.30.5。助手可在需求范围或方案不明确时主动进入只读 Plan 模式，计划获批后恢复先前权限。本版也修复了 MCP 提示词和资源列表未继续读取 nextCursor 后续分页的问题。</div><div class="why">值得看：用一项含糊的跨模块修改测试它是否先澄清方案，再允许写文件；接入大型 MCP 服务的团队则可检查原先藏在第二页以后的资源能否被引用。</div><div class="src"><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.5">Qwen Code 发布说明</a> · <a href="https://github.com/QwenLM/qwen-code/pull/20716">只读规划变更</a></div></div>
+<div class="item"><div class="title">2. Gemini Live Duplex 1 可边说边听、边看画面，主要针对英语优化</div><div class="fact">Google 12 月 16 日发布 Gemini Live 1 与 Gemini Live Duplex 1。Duplex 版支持同时接收音视频并说话，主要针对英语优化；Live 1 面向生产语音服务，支持 70 多种语言。两者可在 AI Studio 试用并通过 Live Interactions API 接入。</div><div class="why">值得看：把「嗯，继续」和「不对，请停下」分别插入同一段回答，检查系统能否区分附和与真正打断；中文项目需单测，不能把英语演示直接当成中文效果。</div><div class="src"><a href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/">Google DeepMind 官方公告</a></div></div>
+<div class="item"><div class="title">3. Anthropic 与 Arm 扩展硬件控制标准，仍处研究预览而非已经开源</div><div class="fact">12 月 16 日，Anthropic 与 Arm 分别介绍 Model Hardware Standard（MHS）的设备发现、网络协调与权限控制进展。设备所有者决定哪些 Agent 能请求哪些动作，设备自身继续执行安全限制。双方明确表示仍在准备开源；AWS 正为 Strands Agents 增加支持。</div><div class="why">值得看：做设备接入时，可把「模型提出动作」「平台鉴权」「设备执行安全限制」分开验收。统一接口不等于统一放权，也不能据此认定现有设备已经兼容。</div><div class="src"><a href="https://www.anthropic.com/news/model-hardware-standard-arm">Anthropic 公告</a> · <a href="https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard">Arm 公告</a></div></div>
+<div class="item"><div class="title">4. Agent Plugins 1.1 将 Hooks 纳入跨客户端插件格式</div><div class="fact">Vercel 12 月 16 日宣布 Agent Plugins 1.1。插件可将可执行 Hooks 与技能、MCP 配置一起打包，并通过通用工具描述适配不同客户端。官方示例是在文件编辑完成后运行检查，再把检查结果加入模型上下文。</div><div class="why">值得看：同一团队混用不同代码助手时，可以先移植一条文件检查规则，核对各客户端的路径、超时与拒绝执行行为；Hooks 会执行程序，分发前仍需审计。</div><div class="src"><a href="https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents">Vercel 版本公告与格式示例</a></div></div>
+<div class="item"><div class="title">5. 英伟达用带签名的 OCI 包分发技能，离线环境仍需单独验收</div><div class="fact">英伟达 12 月 16 日介绍通过 NGC 分发版本化技能 OCI 包的流程，示例同时校验包签名与内部技能签名，并公布开源 Agent Package Specification 草案。文章强调，把在线包取回来并不能证明离线部署可用，信任密钥、校验工具、模型和运行依赖都要本地具备。</div><div class="why">值得看：内网团队可将技能版本摘要、签名材料和依赖清单一起纳入交付验收。签名只证明来源与内容完整性，仍需检查技能会外发什么、写入什么以及执行哪些命令。</div><div class="src"><a href="https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/">英伟达技术博客与双重校验示例</a></div></div>
+<div class="item"><div class="title">6. TikTok 分享 OneTrans 推理工程：缓存之外，还要准备过载降级</div><div class="fact">12 月 16 日，TikTok 电商与 vLLM-GR 团队披露 OneTrans 推荐召回的生产设计，包括按用户路由、共享主机内存中的前缀缓存和近线候选降级。团队在单张 H20、每批 4 个请求、每请求 4K 输入及 1,000 个候选的测试中，将 HTTP/JSON 路径改为 gRPC 后，平均往返延迟从 152 毫秒降到 114 毫秒。</div><div class="why">值得看：对短输出、大候选集服务，可先测序列化和跨进程开销，再考虑换模型。文中部分缓存及批处理设计仍在生产分支，不能假定当前主分支已经全部提供。</div><div class="src"><a href="https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving">TikTok 与 vLLM-GR 联合工程文章</a></div></div>
+<div class="item"><div class="title">7. RoVeRSI 用后续任务验证规则修改，避免一次误反馈变成永久习惯</div><div class="fact">12 月 15 日提交、17 日列入 arXiv 人工智能新论文清单的 RoVeRSI，将生成或筛选修改的任务排除在该修改的验证集之外，用后续任务积累证据后再合并。已合并的修改继续接受检查；若后来证据支持撤销，则连同依赖它的修改一起移除。</div><div class="why">值得看：维护 Agent 记忆或技能时，可以给每次改规则记录触发案例、验证案例和依赖关系，防止把一次误点或错误反馈固化为长期规则。论文实验不等于已证明适合所有线上场景。</div><div class="src"><a href="https://arxiv.org/html/2612.25282v1">RoVeRSI 论文全文</a> · <a href="https://arxiv.org/abs/2612.25282">提交记录</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
