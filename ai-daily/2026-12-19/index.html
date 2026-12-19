@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-19</title>
+<meta name="description" content="2026-12-19 AI 日报：Meta 本地模型、Gemini Helium 定价、智谱 GLM 5.4 上线 Bedrock、智能体审批与千问编程实验等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-19">
+<meta property="og:description" content="2026-12-19 AI 日报：Meta 本地模型、Gemini Helium 定价、智谱 GLM 5.4 上线 Bedrock、智能体审批与千问编程实验等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-19/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-19/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-19</h1>
+<p class="meta">2026-12-19 · 共 7 条 · 日期按来源标注。模型能力和实验数据由发布方提供，本站未独立复测。</p>
+<div class="item"><div class="title">1. Meta 发布 300 亿参数的 Muse Glimmer 1.5，提供两种量化版</div><div class="fact">12 月 18 日，Meta 发布多模态模型 Muse Glimmer 1.5，提供全精度权重和两种量化版本，并开源本地推理工具 muse-inference。Meta 称，配备单张消费级 GPU 的电脑也能运行该模型。</div><div class="why">值得看：想离线处理截图和代码，可以先用同一份项目比较两种量化版的峰值内存、首字等待时间和补丁通过率，再决定保留哪一版。</div><div class="src"><a href="https://research.meta.ai/blog/muse-glimmer-1-5">Meta 研究博客</a> · <a href="https://github.com/meta-models/muse-inference">本地推理工具仓库</a></div></div>
+<div class="item"><div class="title">2. Google 公布 Gemini Helium 价格，输出单价是输入的 5 倍</div><div class="fact">Google 12 月 18 日宣布开始在 Gemini API 和 Google AI Studio 等平台推出 Helium。模型上下文窗口为 100 万个 token，每百万个输入 token 收费 1.50 美元，输出收费 7.50 美元。</div><div class="why">值得看：按公布的单价，读入 10 万个 token 和生成 2 万个 token 各花 0.15 美元。批量整理文档时，可以先试试缩短重复的输出字段能省多少钱。</div><div class="src"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google 发布公告</a> · <a href="https://ai.lennonsoft.com/flash/">AI 速報报道</a></div></div>
+<div class="item"><div class="title">3. 智谱 GLM 5.4 上线 Amazon Bedrock，可接入 OpenCode</div><div class="fact">AWS 12 月 18 日宣布，用户可通过 Bedrock 托管接口按 token 调用智谱 GLM 5.4。官方给出了控制台试用、Python 调用和连接 OpenCode 的步骤。</div><div class="why">值得看：已经使用 Bedrock 的团队可选一张界面截图和一份缺陷说明，检查模型能否定位相关代码，再用现有测试验证补丁。</div><div class="src"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/">AWS 公告与接入示例</a></div></div>
+<div class="item"><div class="title">4. Claude Code 的 JSON 输出能保留后台任务触发前的回答</div><div class="fact">12 月 18 日（UTC），Anthropic 发布 Claude Code 2.1.353。当后台任务触发新一轮交互时，命令 <code>claude -p --output-format json</code> 可通过新增的 <code>earlier_results</code> 字段返回此前各轮的回答。</div><div class="why">值得看：如果定时脚本只保存最后一轮，先生成的报告可能被后续完成通知盖住。可以用一次分两轮返回的任务，检查归档里是否保留了报告正文。</div><div class="src"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Claude Code 发布记录</a> · <a href="https://raw.githubusercontent.com/anthropics/claude-code/main/feed.xml">官方更新订阅</a></div></div>
+<div class="item"><div class="title">5. OpenAI Agents Python SDK 可按智能体分别审批本地 MCP 工具调用</div><div class="fact">12 月 18 日（UTC），OpenAI 发布 Agents Python SDK 0.28.0，为本地 MCP 工具调用增加按智能体设置审批的能力。新版还会在恢复任务时重新检查 Shell 和补丁工具的审批要求。</div><div class="why">值得看：让评审助手和开发助手调用同一个工具，分别检查谁能直接执行、谁要等待确认。再暂停并恢复任务，验证审批规则是否仍然生效。</div><div class="src"><a href="https://github.com/openai/openai-agents-python/releases/tag/v0.28.0">SDK 发布说明</a> · <a href="https://github.com/openai/openai-agents-python/pull/6660">审批功能变更</a></div></div>
+<div class="item"><div class="title">6. AWS 演示如何把智能体的估算费用拆到每一步</div><div class="fact">AWS 在 12 月 18 日的技术文章中介绍，Bedrock AgentCore Observability 可按智能体、会话、调用链和执行步骤归集估算成本。跨账号汇总智能体费用的 Agent Registry 功能仍处于预览阶段。</div><div class="why">值得看：抽取一条正常工单和一条费用偏高的工单，逐步对照模型调用和工具重试次数，找到差额来自哪一步，再与实际账单核对。</div><div class="src"><a href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/">AWS 技术文章</a> · <a href="https://github.com/aws-samples/sample-agent-cost-governance">AWS 成本管理示例</a></div></div>
+<div class="item"><div class="title">7. 千问编程实验中，适配器在高推理档与原模型解题率持平</div><div class="fact">12 月 18 日，研究团队在 Hugging Face 披露 Qwen4-35B-A3B 的 LoRA 适配器实验。在 SWE-bench Pro 的 51 道难题上，两者都用高推理档时，每题尝试三次的平均解题率均为 69.3%。另以原模型低推理档作对照，适配器高推理档每次成功解题平均少输出 21% 的 token。</div><div class="why">值得看：两个数字用了不同的对照组。估算团队能省多少费用时，建议固定推理档位，并把失败和重试消耗也计入每个修复任务的总成本。</div><div class="src"><a href="https://huggingface.co/blog/qwen4-harness-adapters">作者实验报告</a> · <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">适配器模型卡与结果表</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
