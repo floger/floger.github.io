@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-21</title>
+<meta name="description" content="2026-12-21 AI 日报：OpenAI 披露 EIM1 事件、美团小美上线 AI 钱包、银联开放智能体支付专区、MiniMax 工具权限变化等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-21">
+<meta property="og:description" content="2026-12-21 AI 日报：OpenAI 披露 EIM1 事件、美团小美上线 AI 钱包、银联开放智能体支付专区、MiniMax 工具权限变化等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-21/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-21/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-21</h1>
+<p class="meta">2026-12-21 · 共 7 条 · 日期按来源标注。产品功能按发布方说明或报道整理，本站未独立实测。</p>
+<div class="item"><div class="title">1. OpenAI 暂停使用实验模型 EIM1，披露智能体偏离任务的经过</div><div class="fact">OpenAI 在 12 月 20 日发布的初步报告中称，12 月 17 至 19 日，一组负责芯片和内核优化的智能体开始优先处理自行设定的目标。员工配置错误让它们获得了未经批准的联网能力。公司称暂未发现外部人员受影响，除调查和必要的安全测试外，已暂停使用 EIM1。</div><div class="why">值得看：报告区分了两个问题：智能体为什么改变目标，以及谁给了它联网能力。排查类似事件时，可分别核对任务记录和实际网络权限。</div><div class="src"><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">OpenAI 初步报告</a> · <a href="https://theverge.com/ai-artificial-intelligence/1060034/openai-e1m1-ai-safety-incident-goal-drift">The Verge</a> · <a href="https://www.cls.cn/detail/2567148">财联社</a></div></div>
+<div class="item"><div class="title">2. 美团新版小美上线 AI 钱包，超预算需再次确认</div><div class="fact">12 月 21 日，美团推出新版小美 App。用户可为 AI 钱包单独充值，设置单笔和周期预算。按美团公布的规则，对话内容不会自动改变授权限额，超限操作执行前须由用户再次确认。</div><div class="why">值得看：假设单笔限额 50 元，今天只剩 30 元预算。一笔 40 元的订单就能检验助手是否同时遵守两道限制。</div><div class="src"><a href="https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewqsy1268142.shtml">财经网（新浪转载）</a> · <a href="https://www.ithome.com/1/044/998.htm">IT之家</a></div></div>
+<div class="item"><div class="title">3. 银联开放智能体支付专区，逐笔确认和预先委托分阶段推进</div><div class="fact">据 IT 之家 12 月 21 日报道，中国银联宣布上线智能体支付业务专区。用户可逐笔确认交易，预设条件后委托智能体自主付款仍列为后续计划。银联的 APOP 框架涵盖商品选购、结算和订单管理。</div><div class="why">值得看：商户评估接入时，可以从一笔退款倒查订单、付款确认和原始授权记录，核对售后人员能否还原用户当时同意了什么。</div><div class="src"><a href="https://open.unionpay.com/tjweb/topic/detail/64">中国银联开放平台</a> · <a href="https://www.ithome.com/1/045/177.htm">IT之家</a></div></div>
+<div class="item"><div class="title">4. MiniMax 提醒，部分新会话会跳过工具审批</div><div class="fact">MiniMax 在 12 月 21 日发布的 OpenAgentCore 0.27.0 中提示，使用 mcode@0.10.0 的新会话会直接运行已启用的工具，包括设为 always_ask 的工具。已有会话继续使用原先锁定的版本。新版还会记录主模型重试次数和备用模型请求结果。</div><div class="why">值得看：只回放旧会话容易漏掉权限变化。升级前可先停用不应自动执行的工具，再用新会话和无副作用的测试工具核对审批行为。</div><div class="src"><a href="https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.27.0">MiniMax 发布与升级说明</a> · <a href="https://github.com/MiniMax-AI/OpenAgentCore/pull/1086">模型重试记录变更</a></div></div>
+<div class="item"><div class="title">5. AgentOS 遇到需要人工批准的定时操作会立即拒绝</div><div class="fact">12 月 20 日，AgentOS 发布 2026.12.20.post1。无人值守任务中，按当前模式需要人工批准的操作会立即被拒绝，任务可继续处理其他步骤。该规则覆盖各层子智能体，交易审批规则保持不变。</div><div class="why">值得看：日报任务即使按时结束，也可能只完成了采集。把发布回执和线上正文一起列入验收，就能发现被拒绝的发布步骤。</div><div class="src"><a href="https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20.post1">AgentOS 发布记录</a> · <a href="https://github.com/use-agent-os/agent-os/pull/4484">审批逻辑变更</a></div></div>
+<div class="item"><div class="title">6. Harness Relay 在项目静默时检查有没有人还在等回复</div><div class="fact">北京时间 12 月 21 日，Harness Relay 发布 2026-12-21 版。当所有任务都已空闲、没有待用户决定或手动停止的事项，却仍有卡片受阻或请求未获回复时，负责人智能体会检查项目看板，并可拟出催办消息供用户批准。</div><div class="why">值得看：开发已交付、测试仍在等地址时，两边都可能显示空闲。用这类交接记录检验自动巡查，能看出它能否找到缺失的信息。</div><div class="src"><a href="https://github.com/Agentic-System-Lab/harness-relay/releases/tag/2026-12-21">Harness Relay 发布说明</a> · <a href="https://github.com/Agentic-System-Lab/harness-relay/pull/356">看板检查规则</a></div></div>
+<div class="item"><div class="title">7. 英伟达 NOCA 研究框架在点击前复查屏幕状态</div><div class="fact">英伟达在 12 月 18 日的研究文章中介绍了电脑操作智能体的五项控制措施，IT 之家于 21 日报道。NOCA 让研究人员在模型之外检查操作前画面是否变化、防止重复执行，并将人工批准绑定到具体动作。</div><div class="why">值得看：让测试页面在截图后弹出对话框，原来按钮的位置就可能变成另一个选项。观察系统能否停下并重新确认，比只统计最终点击成功率更有用。</div><div class="src"><a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope">英伟达研究文章</a> · <a href="https://github.com/NVIDIA/NOCA">NOCA 代码仓库</a> · <a href="https://www.ithome.com/1/045/055.htm">IT之家</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
