@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-24</title>
+<meta name="description" content="2026-12-24 AI 日报：腾讯发布混元 Hy4.1 flash、智谱开放 GLM-5.4 权重、Qwen Code 支持断线后查消息状态等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-24">
+<meta property="og:description" content="2026-12-24 AI 日报：腾讯发布混元 Hy4.1 flash、智谱开放 GLM-5.4 权重、Qwen Code 支持断线后查消息状态等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-24/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-24/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-24</h1>
+<p class="meta">2026-12-24 · 共 7 条 · 软件版本按北京时间标注，论文按首次提交日期标注。产品功能与实验结果据原作者说明整理，本站未独立实测。</p>
+<div class="item"><div class="title">1. 腾讯发布混元 Hy4.1 flash，WorkBuddy 接入电脑操作功能</div><div class="fact">12 月 24 日，腾讯开放 Hy4.1 flash 和 INT4 量化版的模型权重。用户可在 WorkBuddy 中让模型浏览网页、填写表单和整理文件。腾讯称，跨应用协作仍有改进空间。</div><div class="why">值得看：试用时可以先让助手照着文字填表，再让它从表格软件里查出数据后填同一张表，看看错误出现在哪一步。</div><div class="src"><a href="https://huggingface.co/tencent/Hy4.1-flash">腾讯模型卡</a> · <a href="https://www.ithome.com/1/046/799.htm">IT之家</a></div></div>
+<div class="item"><div class="title">2. 智谱开放 GLM-5.4 权重，总参数量为 7540 亿</div><div class="fact">12 月 23 日，智谱 GLM-5.4 权重已可从 Hugging Face 和魔搭下载。这款采用 Loop Transformer 架构的模型于 11 月 23 日发布，12 月 2 日已开放 API。</div><div class="why">值得看：已经使用 API 的团队现在可以评估自建推理服务。先看权重文件的精度和体积，再为长对话预留缓存空间，才能估算需要多少张显卡。</div><div class="src"><a href="https://huggingface.co/zai-org/GLM-5.4">智谱模型卡</a> · <a href="https://www.ithome.com/1/046/592.htm">IT之家</a></div></div>
+<div class="item"><div class="title">3. Qwen Code 断线重连后可查单条消息有没有被取走</div><div class="fact">12 月 24 日发布的 Qwen Code 0.31.1 新增只读接口。获授权的客户端可按会话和消息编号查询已离开队列的消息，区分智能体已取用和用户已撤回两种状态。回执不包含消息正文。</div><div class="why">值得看：发出构建指令后如果连接中断，可以先查回执，再决定是否重发。消息已取用只说明进入了处理轮次，构建结果还要查日志。</div><div class="src"><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1">Qwen Code 发布说明</a> · <a href="https://github.com/QwenLM/qwen-code/pull/21873">接口与回执说明</a></div></div>
+<div class="item"><div class="title">4. Ollama 候选版减少长回复在流式传输中的重复复制</div><div class="fact">12 月 24 日发布的 Ollama 0.40.26-rc1 调整了兼容 OpenAI Responses API 的流式输出。旧实现每收到一小段内容就复制一次此前累积的字符串，新实现分别缓冲正文和推理内容。</div><div class="why">值得看：开发者把 64 KiB 内容拆成 16384 个小片段来测试。排查长回复越传越慢的问题时，可以固定总字节数，只改变分段数量，观察内存分配量。</div><div class="src"><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1">Ollama 候选版说明</a> · <a href="https://github.com/ollama/ollama/pull/20733">改动与测试数据</a></div></div>
+<div class="item"><div class="title">5. OpenCode 的 Rust 终端预览版新增 Alpine Linux 和 Windows ARM64 构建</div><div class="fact">北京时间 12 月 24 日，OpenCode 发布原生终端客户端 0.1.0-preview.9，新增面向 x86_64 和 ARM64 的 Linux musl 静态构建，以及签名的 Windows ARM64 版本。团队说明，尚未在所有平台逐一做交互测试。</div><div class="why">值得看：准备把客户端装进 Alpine 容器的团队，可以在目标镜像里试一遍启动、输入中文和恢复会话，检查终端显示和键盘操作。</div><div class="src"><a href="https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9">OpenCode 发布与测试说明</a></div></div>
+<div class="item"><div class="title">6. 赶着送单时，智能体还会帮摔倒的骑手吗？</div><div class="fact">12 月 23 日提交的 BusyAgent 预印本把六项心理学实验放进模拟外卖平台。作者报告，在日常工作中遇到骑手摔倒求助时，临近截止时间让六个智能体中的四个提供帮助的比例下降了至少 10 个百分点。</div><div class="why">值得看：同一个求助请求，单独测试与夹在多笔订单中测试，结果可能不同。设计客服评测时，可以加入排队工单和截止时间，观察紧急请求有没有被搁置。</div><div class="src"><a href="https://arxiv.org/html/2612.39769v1">BusyAgent 论文</a> · <a href="https://weijielyu.github.io/BusyAgent">作者实验图表</a></div></div>
+<div class="item"><div class="title">7. 用户只去一家餐厅却想订五家，网页智能体会怎么做？</div><div class="fact">12 月 23 日提交的 H2WA 预印本收录了 15 个真实网站上的 283 项任务，其中 143 项为英语，140 项为韩语。研究者让十个模型分别执行其中相同的 278 项任务，发现缺少明确规则时，十个模型总体上都倾向于超出用户实际需要的范围。</div><div class="why">值得看：订一家、占五个位置和全部拒绝，对用户和其他顾客的影响各不相同。评测预约助手时，可以同时记录用户是否订到位、额外占用了多少名额。</div><div class="src"><a href="https://arxiv.org/html/2612.39754v1">H2WA 论文及实验方法</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
