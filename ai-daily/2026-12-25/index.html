@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-25</title>
+<meta name="description" content="2026-12-25 AI 日报：阿里发布快乐虾米 2.0、Dify 增加智能体权限选项、Hermes 修复移动端登录等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-25">
+<meta property="og:description" content="2026-12-25 AI 日报：阿里发布快乐虾米 2.0、Dify 增加智能体权限选项、Hermes 修复移动端登录等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-25/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-25/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-25</h1>
+<p class="meta">2026-12-25 · 共 7 条 · 软件发布和合并时间按北京时间，论文按 arXiv 首次提交日期。功能与测试结果据所列来源整理，本站未独立实测。</p>
+<div class="item"><div class="title">1. 阿里发布快乐虾米 2.0，可按秒修改指定片段</div><div class="fact">12 月 25 日，阿里发布音乐生成模型 HappyShrimp 2.0 并开放 API。千问平台说明，用户可以指定片段修改歌词或旋律，单次生成时长上限为 10 分钟。</div><div class="why">值得看：剪播客时，如果转场音乐盖住了下一句人声，可以只改交界处的几秒，再听前后两段是否仍与原剪辑对齐。</div><div class="src"><a href="https://www.qianwenai.com/models/happyshrimp-2.0">千问模型说明</a> · <a href="https://stcn.com/article/detail/4396475.html">证券时报·人民财讯</a></div></div>
+<div class="item"><div class="title">2. 上海人工智能实验室开放 Sage-NCP-Preview-9B 系列模型</div><div class="fact">据中证金牛座 12 月 24 日报道，上海人工智能实验室把相邻文本归成概念单元，在隐空间预测下一个概念。团队公开的模型包括基础版、指令版，以及面向智能体和 Blender 的版本。</div><div class="why">值得看：要用文字生成三维场景，可以把同一份物体尺寸和位置清单交给指令版和 Blender 版，分别检查脚本能否运行、物体摆放是否准确。</div><div class="src"><a href="https://huggingface.co/collections/internlm/sage-ncp-preview-9b">InternLM 模型合集</a> · <a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/141636.html">中证金牛座</a></div></div>
+<div class="item"><div class="title">3. Dify 1.21.1 可限定智能体能访问哪些工作区</div><div class="fact">12 月 25 日发布的 Dify 1.21.1 允许用户为通过 MCP 连接的智能体选择只读或读写权限，范围可限于当前工作区。导出可能含有敏感信息的工作流定义文件需要读写权限。</div><div class="why">值得看：如果只想让助手检查工作流，可以先授予单个工作区的只读权限，再确认它能查看流程、无法导出定义文件。滚动升级时，还要先更新负责恢复暂停任务的工作进程。</div><div class="src"><a href="https://github.com/langgenius/dify/releases/tag/1.21.1">Dify 发布与升级说明</a> · <a href="https://github.com/langgenius/dify/pull/48066">暂停任务兼容性改动</a></div></div>
+<div class="item"><div class="title">4. Hermes Agent 1.1.1 修复手机登录，更新网关即可</div><div class="fact">北京时间 12 月 25 日，Hermes Agent 发布 1.1.1。此前连接 1.1.0 网关时，安卓版会在登录时失败，iOS 版则会在首个访问令牌过期后卡住。项目方称，更新网关后无需更新手机应用。</div><div class="why">值得看：验收时要分两步。先在安卓手机上重新登录，再让 iPhone 保持登录直到令牌刷新，第二步才能覆盖 iOS 上的故障。</div><div class="src"><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1">Hermes 发布说明</a> · <a href="https://github.com/NousResearch/hermes-agent/pull/175946">登录兼容性修复</a></div></div>
+<div class="item"><div class="title">5. llama.cpp 修复部分计算出错却没有报错的问题</div><div class="fact">12 月 25 日发布的 llama.cpp b13709 修复了 SYCL 后端为 SOFT_MAX 分配局部内存不足的问题。开发者在英特尔 Arc Pro B70 上测试了五种行宽，分别带掩码和不带掩码，报告这十个用例在修复后均通过。</div><div class="why">值得看：检查推理结果时，可把 496 和 1000 这两种曾出错的行宽加入测试，与参考结果逐项比对。只检查程序能否跑完会漏掉这类错误。</div><div class="src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13709">llama.cpp 发布记录</a> · <a href="https://github.com/ggml-org/llama.cpp/pull/35708">开发者测试记录</a></div></div>
+<div class="item"><div class="title">6. SGLang 合入 Clover 支持，同一模型负责起草和验证</div><div class="fact">北京时间 12 月 24 日晚，SGLang 合并了对 Clover-35B-A3B-Preview 的支持。模型先并行生成一组候选词元，再按顺序验证，保留从开头起连续通过的部分。</div><div class="why">值得看：评估部署收益时，可以分别记录每轮保留的词元数和整段回复的耗时。候选词元生成得多，最终能留下多少仍取决于验证结果。</div><div class="src"><a href="https://github.com/sgl-project/sglang/pull/46927">SGLang 合并记录</a> · <a href="https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview">Clover 模型卡</a></div></div>
+<div class="item"><div class="title">7. 换一个智能体，怎样接着上次的研究做下去？</div><div class="fact">12 月 24 日提交的 Ramulus 预印本介绍了一种交接方法。系统用树状目录保存研究问题和各项论断，每项论断分别记录证明或反驳的结果，以及该结果是否通过复核。后续智能体可以沿依赖关系继续研究。</div><div class="why">值得看：论文第 2.1 节的记录方式也适合排查软件故障。把“已找到可能原因”和“已用测试复现”分开记录，接手的人就知道还缺哪一步证据。</div><div class="src"><a href="https://arxiv.org/html/2612.41435v1">Ramulus 论文全文</a> · <a href="https://github.com/MoGuanlin/Ramulus">作者代码仓库</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
