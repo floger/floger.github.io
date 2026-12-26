@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-26</title>
+<meta name="description" content="2026-12-26 AI 日报：蚂蚁百灵开放多模态模型、vLLM 支持三类硬件运行 Qwen4、智能体如何自测改进效果等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-26">
+<meta property="og:description" content="2026-12-26 AI 日报：蚂蚁百灵开放多模态模型、vLLM 支持三类硬件运行 Qwen4、智能体如何自测改进效果等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-26/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-26/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-26</h1>
+<p class="meta">2026-12-26 · 共 7 条 · 收录近 72 小时动态，软件发布时间按北京时间，论文按 arXiv 首次提交日期。功能和实验结果据原文整理，本站未独立实测。</p>
+<div class="item"><div class="title">1. 蚂蚁百灵 Ling-3.3-flash 可在同一窗口处理文字、图片和视频</div><div class="fact">12 月 25 日，蚂蚁百灵团队更新了已开放权重的 Ling-3.3-flash 模型说明。模型的上下文窗口为 100 万词元，总参数量为 5600 亿，每个词元激活约 250 亿参数。</div><div class="why">值得看：做视频审校时，可以把脚本、分镜图和成片一起交给模型，让它指出与脚本不符的镜头，再按时间点抽查。</div><div class="src"><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">百灵模型卡</a> · <a href="https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash">SGLang 部署指南</a></div></div>
+<div class="item"><div class="title">2. vLLM 0.36.0 支持在三类硬件上运行 Qwen4 混合专家模型</div><div class="fact">北京时间 12 月 25 日晚发布的 vLLM 0.36.0 将 Qwen4 MoE 支持扩展到 NVIDIA CUDA、AMD ROCm 和英特尔 XPU，并提供 DGX Spark 等环境的部署示例。</div><div class="why">值得看：有多种显卡的团队可以固定模型、输入长度和并发数，分别测首字延迟和显存峰值，再决定长文档请求分给哪台机器。</div><div class="src"><a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0">vLLM 发布说明</a> · <a href="https://github.com/vllm-project/vllm/pull/71659">模型接入记录</a></div></div>
+<div class="item"><div class="title">3. llama.cpp 为两款英特尔平台启用 XMX 计算内核</div><div class="fact">12 月 26 日，llama.cpp 发布 b13721。开发者把 Panther Lake 和 Wildcat Lake 加入 SYCL 后端的硬件识别列表，此前程序会在这些平台上跳过部分 XMX 矩阵运算内核。</div><div class="why">值得看：用这两类设备做本地推理时，可分开测提示词处理速度和逐字生成速度，看看哪些计算真正受益。</div><div class="src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13721">llama.cpp 发布记录</a> · <a href="https://github.com/ggml-org/llama.cpp/pull/35073">硬件识别改动与测试</a></div></div>
+<div class="item"><div class="title">4. Agent-Venus 新增离线检查，先验证桌面点击坐标</div><div class="fact">12 月 25 日，蚂蚁 inclusionAI 团队为 Agent-Venus 加入桌面操作技能和 macOS 点击示例。离线检查无需调用模型，就能核对工具名称和坐标映射。</div><div class="why">值得看：遇到助手点错按钮时，先用合成图片检查坐标换算，可以缩小排查范围，也不用把真实桌面截图发给模型。</div><div class="src"><a href="https://github.com/inclusionAI/Agent-Venus/commit/d7ea1fa7e4b6bb62796eea1857d590e5d517fa60">Agent-Venus 提交记录</a> · <a href="https://aidevpulse.com/2026/12/25/aidevpulse-2026-12-25-openai-prebuilt-engineering-agents-copilot-jetbrains-mobius-1">AI Dev Pulse</a></div></div>
+<div class="item"><div class="title">5. JetBrains 版 Copilot 开始预览定时任务</div><div class="fact">GitHub 在 12 月 24 日的更新公告中介绍，JetBrains 用户可以用 cron 表达式安排 Copilot 自动执行任务，也可以从运行详情页停止正在执行的任务。</div><div class="why">值得看：想在晨会前自动整理代码变动，可以先安排一次只读任务，检查它按哪个时区启动、覆盖哪些提交，再设为每天运行。</div><div class="src"><a href="https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/">GitHub 更新公告</a> · <a href="https://aidevpulse.com/2026/12/25/aidevpulse-2026-12-25-openai-prebuilt-engineering-agents-copilot-jetbrains-mobius-1">AI Dev Pulse</a></div></div>
+<div class="item"><div class="title">6. 智能体改完自己的工具框架，换一批题还能进步吗？</div><div class="fact">12 月 24 日提交的 RSIBench 预印本用 100 项任务评估了 7 个模型。作者报告，GPT-5.5 修改框架后，在科学类训练任务上有进步，但在预留的科学类任务上得分下降了 8.33 个百分点。</div><div class="why">值得看：让编程助手根据失败记录改工作流时，留一批从未给它看过的故障单。每次改完都用这批单子复测，才能看出改法能否迁移。</div><div class="src"><a href="https://arxiv.org/html/2612.41450v1">RSIBench 论文全文</a> · <a href="https://arxiv.org/abs/2612.41450">arXiv 提交记录</a></div></div>
+<div class="item"><div class="title">7. 同样两种缓存方案，换个测试方法，排名反了</div><div class="fact">12 月 24 日提交的一篇预印本用 Ouro-1.4B 测试了 1280 道 MMLU-Pro 题。读取模型原生缓存时，方案 1133 的准确率领先 1222 约 4.4 个百分点。改用各自生成的缓存后，1133 反而落后约 8 个百分点。</div><div class="why">值得看：评估节省显存的方案时，除了回放已有缓存，还应从空缓存跑一遍完整问答，检查写入阶段的变化会怎样影响后续回答。</div><div class="src"><a href="https://arxiv.org/html/2612.41143v1">论文全文</a> · <a href="https://github.com/ElementQi/looped-kv">作者实验代码</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
