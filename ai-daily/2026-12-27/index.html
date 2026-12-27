@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-27</title>
+<meta name="description" content="2026-12-27 AI 日报：DeepSeek 支持圈选搜图、Hermes 批量读取会话摘要、Qwen Code 调整技能加载方式等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-27">
+<meta property="og:description" content="2026-12-27 AI 日报：DeepSeek 支持圈选搜图、Hermes 批量读取会话摘要、Qwen Code 调整技能加载方式等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-27/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-27/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-27</h1>
+<p class="meta">2026-12-27 · 共 7 条 · 收录近 72 小时动态，软件版本按北京时间，产品公告按官网日期，论文按 arXiv 首次提交日期。功能和实验结果据原文整理，本站未独立实测。</p>
+<div class="item"><div class="title">1. DeepSeek 搜索接口可以只查图片里的一小块</div><div class="fact">12 月 25 日，DeepSeek 为 Search API 增加了以文搜图和以图搜图功能。用户可以指定图片区域，再补充文字描述，计费标准与文本搜索相同。</div><div class="why">值得看：一张桌面照片里有键盘、鼠标和支架，想找同款支架时，可以圈出底座，再加上“夹桌式”，对比整图搜索和局部搜索的结果。</div><div class="src"><a href="https://api-docs.deepseek.com/zh-cn/updates/#时间2026-12-25">更新日志</a> · <a href="https://api-docs.deepseek.com/zh-cn/guides/search/#image-search">搜索指南</a></div></div>
+<div class="item"><div class="title">2. Hermes Agent 测试版用两次查询批量读取会话摘要</div><div class="fact">12 月 27 日，Hermes Agent 的 Canary 构建将收件箱列表中的会话摘要读取合并为两次 SQL 查询。这个数字只涵盖摘要读取。</div><div class="why">值得看：排查收件箱打开慢的问题时，可以分别加载 10 个和 100 个会话，观察数据库查询次数是否随会话数增加。</div><div class="src"><a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261227T064431Z-v1.1.1">Canary 发布说明</a> · <a href="https://github.com/NousResearch/hermes-agent/commit/10751c14c760eb7035419059509bb2c66d6c668d">代码变更</a></div></div>
+<div class="item"><div class="title">3. llama.cpp 为六种量化格式新增 Vulkan 计算路径</div><div class="fact">12 月 27 日发布的 b13729 为 IQ2_XXS 等六种格式增加了矩阵向量乘法实现。开发者在 RX 6800 XT 上测到部分运算变慢，因此 AMD 显卡处理单个词元时，IQ2 和 IQ3 仍走原来的反量化路径。</div><div class="why">值得看：本地部署时，批量处理提示词和逐字生成回答可能用到不同的计算路径。分开测速，才能看清升级对哪一步有帮助。</div><div class="src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13729">发布说明</a> · <a href="https://github.com/ggml-org/llama.cpp/pull/34121">开发记录</a></div></div>
+<div class="item"><div class="title">4. OpenCode 终端预览版保留重定向输出的原始字节</div><div class="fact">12 月 26 日，OpenCode 发布 Rust 终端客户端 preview.10。opencode api 仅在标准输出连接终端时追加换行，输出到管道或文件时保留原始字节。</div><div class="why">值得看：脚本把接口结果存成文件后，如果每次比较都差最后一个字节，可以先检查命令行工具有没有额外补换行。</div><div class="src"><a href="https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10">OpenCode 发布说明</a></div></div>
+<div class="item"><div class="title">5. Qwen Code 改为从安装目录运行技能</div><div class="fact">12 月 26 日，Qwen Code 发布 0.32.0。Serve 模式取消了每轮复制技能的步骤，直接从安装路径运行，技能可以按相对路径引用配套文件。项目将这项调整列为不兼容变更。</div><div class="why">值得看：升级前可挑一个依赖同目录脚本的技能，检查它能否找到脚本，以及临时结果会写进哪个目录。</div><div class="src"><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0">版本说明</a> · <a href="https://github.com/QwenLM/qwen-code/pull/22323">实现说明</a></div></div>
+<div class="item"><div class="title">6. OpenClaw 测试版升级失败回滚时保留聊天记录</div><div class="fact">12 月 26 日发布的 OpenClaw 2026.12.24-beta.1 调整了升级失败后的回滚流程，保留聊天记录并恢复 HEARTBEAT.md 文件。</div><div class="why">值得看：演练回滚时，可以提前留一段测试对话和一条心跳任务，回滚后逐一检查，避免只看服务能否启动。</div><div class="src"><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.1">OpenClaw 发布说明</a> · <a href="https://github.com/openclaw/openclaw/pull/230670">回滚改动</a></div></div>
+<div class="item"><div class="title">7. 可灵研究团队测试按任务调整智能体工作流程</div><div class="fact">12 月 24 日提交的 RSI-Galaxy 预印本介绍了如何固定智能体主循环，按任务调整提示词、计划、工具、记忆和上下文压缩。作者报告，使用 DeepSeek-V4.1-Flash-1017 和 ReAct 时，AutomationBench 通过率从 60.00% 升至 66.33%。</div><div class="why">值得看：给自动化任务排错时，可以固定模型和测试题，先只改计划步骤，再只改记忆策略，比较各自挽回了哪些失败案例。</div><div class="src"><a href="https://arxiv.org/html/2612.41368v1">论文全文</a> · <a href="https://arxiv.org/abs/2612.41368">提交记录</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
