@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-28</title>
+<meta name="description" content="2026-12-28 AI 日报：原力灵机公布机器人真机测试、Hermes 试推定时任务建议、OpenClaw 改进长对话摘要等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-28">
+<meta property="og:description" content="2026-12-28 AI 日报：原力灵机公布机器人真机测试、Hermes 试推定时任务建议、OpenClaw 改进长对话摘要等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-28/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-28/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-28</h1>
+<p class="meta">2026-12-28 · 共 7 条 · 近 72 小时动态。GitHub 版本按北京时间，产品按公告或报道日期。评测数据来自发布团队，本站未独立复测。</p>
+<div class="item"><div class="title">1. 原力灵机开放 DM1-Flash，公布两种模式的真机测试结果</div><div class="fact">12 月 28 日，界面新闻报道原力灵机发布了 50 亿参数的机器人模型 DM1-Flash。团队在 178 项任务中各设置三种初始布局，思考模式成功完成 534 次试验中的 336 次，成功率为 62.92%，直接生成动作的模式为 54.87%。</div><div class="why">值得看：两种模式的成功率相差 8.05 个百分点。评估分拣产线时，还要把失败和重试的时间算进去，看每小时能完成多少次操作。</div><div class="src"><a href="https://huggingface.co/Dexmal/DM1-Flash">原力灵机模型卡</a> · <a href="https://finance.eastmoney.com/a/202612283965535173.html">界面新闻</a></div></div>
+<div class="item"><div class="title">2. Hermes Agent 试推定时任务建议，每段对话最多提示一次</div><div class="fact">12 月 28 日发布的 1.1.2 稳定版会在适合重复执行的任务结束后，向部分用户展示定时运行建议。只有同意共享使用数据的新安装用户参与试验，其中一半会看到提示，用户确认后才会保存任务。</div><div class="why">值得看：已有安装和即时通讯应用都不参与。通过飞书使用 Hermes 的人，升级后看不到这张卡片也属正常。</div><div class="src"><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2">Hermes发布说明</a></div></div>
+<div class="item"><div class="title">3. OpenClaw 在多次压缩长对话后仍保留首条消息</div><div class="fact">12 月 28 日，OpenClaw 发布 v2026.12.22。生成摘要时会保留首条消息，后续再次摘要也会保留。开发者说明，首条消息超过约 2,000 个词元时仍会缩短。</div><div class="why">值得看：如果第一条消息里同时放了操作限制和大段参考资料，可以在几轮摘要后检查限制是否还在，尤其要检查放在末尾的规则。</div><div class="src"><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.22">OpenClaw版本说明</a> · <a href="https://github.com/openclaw/openclaw/pull/232837">摘要机制改动</a></div></div>
+<div class="item"><div class="title">4. llama.cpp 修复读图后处理文字时反复分配缓冲区的问题</div><div class="fact">12 月 28 日发布的 b13745 调整了推理调度器。处理完设备上的图像嵌入后，调度器会在下一次解码时重新预留空间，避免随后处理文本提示词时反复分配缓冲区。</div><div class="why">值得看：可以用同一段长文本做两次测试，一次只发文字，一次先发图片，分别记录文本预填充耗时和内存分配次数。</div><div class="src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13745">llama.cpp发布记录</a> · <a href="https://github.com/ggml-org/llama.cpp/pull/36083">修复记录</a></div></div>
+<div class="item"><div class="title">5. 蚂蚁团队将十个 Qwen4 专项模型合并为一个模型</div><div class="fact">12 月 27 日，inclusionAI 公开 Uni-Merge 的十合一版本。团队以 Qwen4-35B-A3B 为共同底座，用 CalibFlow 合并三个全量微调模型和七个适配器，得到一个稀疏混合专家模型，合并过程无需重新训练。</div><div class="why">值得看：想把多个模型服务合并时，可以把各专项模型最擅长的题目分别留作测试集，逐项对比合并前后的表现，避免平均分掩盖某一项能力的下降。</div><div class="src"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1">inclusionAI模型卡</a> · <a href="https://arxiv.org/abs/2612.38977">CalibFlow论文</a></div></div>
+<div class="item"><div class="title">6. DeepSeek Harness 可搜索工具调用，也能按任务指定辅助模型</div><div class="fact">12 月 27 日，DeepSeek 发布 Harness 0.4.0 的首个候选版。侧边栏可以检索会话标题、正文、思考内容和工具调用记录。生成标题、翻译、整理时间线和自动审查也可以分别指定模型。</div><div class="why">值得看：只记得某次执行过的命令时，可以用命令中的文件名查找那次会话，再查看当时的调用参数。</div><div class="src"><a href="https://github.com/deepseek-ai/DeepSeek-Harness/releases/tag/dsh-v0.4.0-rc.1">DeepSeek版本说明</a> · <a href="https://news.iresearch.cn/content/202612/578481.shtml">艾瑞网</a></div></div>
+<div class="item"><div class="title">7. SK 海力士启动 HBM4E 量产，首批采用八层堆叠</div><div class="fact">12 月 27 日，SK 海力士宣布开始量产面向 AI 加速器的 HBM4E。首批产品将八颗 32 Gb 的内存芯片堆叠成容量为 32 GB 的模块。公司在 6 月送样的版本为十二层、48 GB。</div><div class="why">值得看：估算一张加速卡能装下多大的模型时，要先确认单个模块的容量和整卡的模块数量。沿用早期样品的容量会高估这批模块的可用空间。</div><div class="src"><a href="https://news.skhynix.com/en/mass-production-hbm4e">SK海力士公告</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
