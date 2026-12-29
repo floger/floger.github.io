@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-29</title>
+<meta name="description" content="2026-12-29 AI 日报：MAGI-2 开放推理代码、蚂蚁数科开放 OCR 权重、Duo 更新全双工模型、Hermes 优化连接与智能体研究等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-29">
+<meta property="og:description" content="2026-12-29 AI 日报：MAGI-2 开放推理代码、蚂蚁数科开放 OCR 权重、Duo 更新全双工模型、Hermes 优化连接与智能体研究等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-29/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-29/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-29</h1>
+<p class="meta">2026-12-29 · 共 7 条 · 收录近 72 小时动态，软件按北京时间，论文按 arXiv 首次提交日期。功能与实验结果据团队原文整理，本站未独立复测；预印本不等于同行评审结论。</p>
+<div class="item"><div class="title">1. MAGI-2 开放推理代码，商业使用仍须单独授权</div><div class="fact">12 月 28 日晚，Sand.ai 提交 MAGI-2 推理代码，29 日补充 vLLM-Omni 和 SGLang 部署指南。仓库说明，模型约有 4820 亿参数、每词元激活约 270 亿参数，原生推理支持 540p 和 720p；社区许可证仅免费允许非商业使用，营利机构内部评估也须另获书面许可。</div><div class="why">值得看：不要把 11 月旗舰展示的 1080p 能力直接当成这份开放代码的默认输出。选型前先核对开放版本的分辨率、显存要求和许可证。</div><div class="src"><a href="https://github.com/SandAI-org/MAGI-2">Sand.ai 推理仓库与许可说明</a> · <a href="https://github.com/SandAI-org/MAGI-2/commit/bb7cae9e853ea0e598c585470ec6cc4bbeffaffe">首次代码提交</a></div></div>
+<div class="item"><div class="title">2. 蚂蚁数科开放 DT-OCR-1.0 权重，分两步解析文档</div><div class="fact">12 月 28 日，蚂蚁数科发布 DT-OCR-1.0 模型权重及开源代码。约 8 亿参数的识别模型由 Qwen3.5 微调而来，先由 PP-DocLayoutV4 定位版面区域，再分别识别文字、表格和公式，最后按阅读顺序组装 Markdown，表格用 HTML、公式用 LaTeX 表示。</div><div class="why">值得看：测试合同或财报解析时，可以分别检查版面框选和框内识别。跨栏顺序错乱与表格数字识别错误，不必用同一种办法修。</div><div class="src"><a href="https://github.com/ant-research/DT-OCR">DT-OCR 项目公告与流程</a> · <a href="https://huggingface.co/inclusionAI/DT-OCR-1.0">模型权重与模型卡</a></div></div>
+<div class="item"><div class="title">3. Duo 更新 1.2 全双工模型包，代码与权重许可证需分开看</div><div class="fact">Duo 团队在 12 月 28 日的项目更新中公布 1.2 版本安排，截至 29 日，基础模型卡已提供完整权重包及运行指引。该包面向实时音视频交互，包含生成骨干、意图模块、音视频编解码器、语音识别和强制对齐组件；代码采用 Apache 2.0，模型卡另列 MiniMax H3 社区许可证。</div><div class="why">值得看：做可被打断的数字人时，除了听清一句话，还要测试用户插话后多久停嘴。下载前也要分别审查代码与模型权重的使用条件。</div><div class="src"><a href="https://github.com/inclusionAI/Duo">Duo 项目更新</a> · <a href="https://huggingface.co/inclusionAI/Duo-1.2-causal-base">Duo 1.2 模型卡</a></div></div>
+<div class="item"><div class="title">4. Hermes Canary 复用 Codex 连接，连续工具调用只发送新增内容</div><div class="fact">12 月 29 日发布的 Hermes Canary 构建为 ChatGPT 登录的 Codex 路由引入持久 WebSocket。确认请求是在上一轮基础上追加时，只发送新增条目；输入不满足追加条件时仍完整发送。首个输出前发生传输故障可回退 HTTP，两次失败后该智能体保持使用 HTTP。</div><div class="why">值得看：排查长任务慢在哪里时，可以分别记录请求上传量、连接建立耗时和模型首字延迟。连接优化不等于模型推理速度提升，也不代表稳定版已包含这项改动。</div><div class="src"><a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261229T064713Z-v1.1.2">Hermes Canary 发布说明</a> · <a href="https://github.com/NousResearch/hermes-agent/commit/208d79e96ccc978599de9896d877136f3eba48b1">连接机制变更</a></div></div>
+<div class="item"><div class="title">5. llama.cpp 修复英特尔显卡超过约 2K 上下文后的乱码问题</div><div class="fact">12 月 29 日发布的 b13792 修复了 OpenCL 后端在英特尔 GPU 上的 Flash Attention 启动参数。此前 KV 长度达到 2048 后，部分内核按 32 个工作项编译却按 64 个启动，可能导致乱码。开发者与测试者报告 Iris Xe、Arc A730M 上相关失败用例修复，但另一台 Windows 核显仍有 5 个独立问题未解决。</div><div class="why">值得看：短提示词正常并不能排除推理后端错误。回归测试可在 2048 附近取不同输入长度，对比 Flash Attention 开关下的输出。</div><div class="src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13792">llama.cpp 发布记录</a> · <a href="https://github.com/ggml-org/llama.cpp/pull/36129">根因与多设备测试</a></div></div>
+<div class="item"><div class="title">6. FlashCodeReview 先收集调用证据，再并行审查改动</div><div class="fact">12 月 28 日提交的 FlashCodeReview 预印本提出，先把相关代码改动、定义和调用位置放入共享上下文，再由通用审查与场景审查两个智能体独立检查。作者在 SWE-PRBench 上报告，完整系统平均每个 PR 用时 8.84 秒、消耗约 7.52 万词元，对照 OpenCodeReview 为 55.06 秒、约 157 万词元。</div><div class="why">值得看：可借鉴它的证据组织方法：先提供修改函数和调用方，再分别检查实现逻辑与旧场景回归。论文中的时间与成本只适用于其模型、数据集和测试设置。</div><div class="src"><a href="https://arxiv.org/html/2612.45092v1">FlashCodeReview 论文全文</a> · <a href="https://arxiv.org/abs/2612.45092">提交记录</a></div></div>
+<div class="item"><div class="title">7. 长任务智能体研究：等待期间不必持续调用模型</div><div class="fact">12 月 28 日提交的 TriggerDSL 预印本将检查点、事件观察和唤醒交给控制平面，模型只在有限推理阶段运行。作者报告单机原型在 9 轮、共 96 次进程终止压力测试后均恢复；论文明确未验证分布式可靠性、长期自主性或模型生成触发条件的质量，代码和测试产物也尚未公开。</div><div class="why">值得看：审批或部署任务等待外部事件时，可以检查系统是否同时保存了任务状态、下次唤醒条件和重试幂等标识。仅保存聊天记录，不能保证重启后有人继续推进。</div><div class="src"><a href="https://arxiv.org/html/2612.45175v1">Real Work Takes Time 论文全文</a> · <a href="https://arxiv.org/abs/2612.45175">提交记录</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
