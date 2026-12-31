@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报：2026-12-31</title>
+<meta name="description" content="2026-12-31 AI 日报：千问图像 3.5、MiniCPM 本地全双工、Qwen Code 权限更新、Hermes 记忆与智能体成本和风险控制研究等 7 条动态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报：2026-12-31">
+<meta property="og:description" content="2026-12-31 AI 日报：千问图像 3.5、MiniCPM 本地全双工、Qwen Code 权限更新、Hermes 记忆与智能体成本和风险控制研究等 7 条动态。">
+<meta property="og:url" content="https://damaiqiu.com/ai-daily/2026-12-31/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damaiqiu.com/ai-daily/2026-12-31/">
+<link rel="icon" href="/img/favicon.ico">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.8;color:#333}a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:1.6em;border-bottom:2px solid #2563eb;padding-bottom:8px}.meta{color:#666;font-size:.9em;margin-bottom:24px}.item{margin:16px 0;padding:12px;background:#f8f9fa;border-radius:6px}.item .title{font-weight:700;font-size:1.05em}.item .fact{margin:4px 0;color:#444}.item .why{color:#2563eb;font-size:.92em;margin:2px 0}.item .src{font-size:.88em;color:#888;word-break:break-all}.back{margin-top:28px;padding-top:12px;border-top:1px solid #eee}</style>
+</head><body>
+<p><a href="/ai-daily/">← 返回 AI 日报归档</a> · <a href="/">← 返回首页</a></p>
+<h1>AI 日报：2026-12-31</h1>
+<p class="meta">2026-12-31 · 共 7 条 · 截至北京时间 18:00，收录近 72 小时动态并标注原日期，已对照最近三期去重。产品功能与实验数据据团队原文整理，本站未独立复测；论文实验不等于生产环境保证。</p>
+<div class="item"><div class="title">1. 千问图像 3.5 支持十图参考和透明背景，重点是连续修改</div><div class="fact">12 月 30 日，阿里发布 Qwen-Image-3.5，统一支持文生图、图生图和多轮编辑。官方说明单次最多输入 10 张参考图，可直接输出带 Alpha 通道的 RGBA 图像，并称超过 100 轮修改仍能保留未修改区域的一致性；上述一致性属于厂商能力声明。</div><div class="why">值得看：制作商品海报时，可以先用人物、商品和场景参考拼图，再反复改字和换背景。验收时应逐轮检查商标、脸部和价格文字，而不是只看最终一张图是否好看。</div><div class="src"><a href="https://qwen.ai/blog?id=qwen-image-3.5">Qwen 发布公告</a> · <a href="https://www.qwencloud.com/models/qwen-image-3.5?region=ap-southeast-1">官方模型页与能力说明</a> · <a href="https://www.ithome.com/1/049/815.htm">IT之家：发布日期核对</a></div></div>
+<div class="item"><div class="title">2. MiniCPM-o 5.5 可在 Apple Silicon 本地部署，首次安装需预留转换空间</div><div class="fact">12 月 30 日，CPM-o Desktop 公布 MiniCPM-o 5.5 Q4_K_M 一键本地部署入口，建议 Apple Silicon Mac 配备 32 GB 统一内存。文档列出主模型及九个组件合计约 23 GiB，首次安装建议预留 50 GiB；前台语音与后台任务模型分开配置，工具调用也可能慢于实时。</div><div class="why">值得看：不能把“语音模型在本地”当成“整个助手完全离线”。部署前还要检查后台任务模型和工具的外部连接，并实测说话打断、任务暂停和长提示词加载时间。</div><div class="src"><a href="https://github.com/OpenBMB/CPM-o-Desktop">OpenBMB 项目公告</a> · <a href="https://github.com/OpenBMB/CPM-o-Desktop/blob/main/docs/local-o55.md">本地部署条件与限制</a></div></div>
+<div class="item"><div class="title">3. Qwen Code 0.35.1 调整 SDK 默认权限，并展示运行中任务</div><div class="fact">12 月 31 日发布的 Qwen Code 0.35.1，使 TypeScript 和 Python SDK 在支持的 CLI 上默认以 Ask Permissions 启动 stream-JSON 会话，显式模式和设置仍优先。可信本地 Daemon 工作区新增 Running tasks 页签，可筛选、查看会话并经确认停止任务。</div><div class="why">值得看：将 CLI 嵌入定时任务前，先验证默认审批是否会让无人值守会话等待。运行中任务清单也可用来区分“仍在执行”和“正在等待用户批准”，不要只看终端有没有输出。</div><div class="src"><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1">Qwen Code 0.35.1 完整发布说明</a></div></div>
+<div class="item"><div class="title">4. Hermes Canary 让短对话也能留下事实，同时收紧记忆学习条件</div><div class="fact">12 月 31 日的 Hermes Canary 更新列出短对话保存简单事实、按证据学习等改动；同时修复关闭 MEMORY.md 时仍从短对话提取事实，以及短对话未遵守跳过插件、自定义提示和压缩会话条件的问题。发布说明还强调只把真实写入与真实用户消息作为信号，并排除技能中的凭证。</div><div class="why">值得看：长期助手的回归测试可以同时覆盖“该记住的事实能否留下”和“关闭记忆后是否停止学习”。这是 Canary 预发布更新，不能据此推断现有稳定版已经包含全部修复。</div><div class="src"><a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261231T064742Z-v1.1.2">Hermes Canary 功能与修复记录</a></div></div>
+<div class="item"><div class="title">5. DECAF 为智能体规划预留执行预算，避免把钱都花在选方案上</div><div class="fact">12 月 30 日提交的 DECAF 论文，将方案生成、路线选择和中途重规划放进同一预算：先保留执行所需额度，再扩展计划图，进度明显偏离预测时才购买新一轮规划。作者在五项基准、相同调参预算并计入所有在线调用的设置下，报告花费降低 15%–22%，四项成功率提高、一项持平。</div><div class="why">值得看：给多步骤 Agent 设成本上限时，可分别记录规划费、工具执行费和返工费。只限制最终执行次数，仍可能让智能体在反复比较方案时耗尽预算；论文节省幅度不能直接套到任意业务。</div><div class="src"><a href="https://arxiv.org/html/2612.47551v1">DECAF 论文全文</a> · <a href="https://arxiv.org/abs/2612.47551">首次提交记录</a></div></div>
+<div class="item"><div class="title">6. ucagent 研究何时请求复核：少花审查费不等于错误率更低</div><div class="fact">12 月 30 日提交的 ucagent 研究比较重采样、回退和请求复核的收益与成本，并用完整任务的最终错误率校准策略。在 MuSiQue、模拟专家复核且目标错误率为 10% 的实验中，阈值策略比随机复核少花 57%，但实际错误率为 8.5%，随机复核为 7.0%。</div><div class="why">值得看：可以借鉴“按风险触发复核”，但汇报时必须同时列审查成本和最终错误率。不能把省了 57% 审查费写成准确率也提高；模拟专家结果还需在人类审核场景重新验证。</div><div class="src"><a href="https://arxiv.org/html/2612.48205v1">Uncertainty-Aware Risk Control 论文全文</a> · <a href="https://arxiv.org/abs/2612.48205">提交记录与实验摘要</a></div></div>
+<div class="item"><div class="title">7. 安全拦截器挡住违规操作，不代表智能体已经学会规则</div><div class="fact">12 月 30 日提交的 Shield-in-the-Loop 论文，在合成订单台用 Qwen3-1.7B、六个随机种子研究训练时的工具调用拦截。作者将成功且合规的训练轨迹中被拦截调用移除后再微调，相比保留这些调用，无拦截器测试中的平均联合成功率为 0.82 对 0.60；电信任务也测试了这一方法，但收益集中于少数任务。</div><div class="why">值得看：业务上线仍应保留权限与流程拦截；只有在隔离、无真实副作用的测试环境中，才单独测模型本身是否遵守规则。任务最终成功与全过程合规，需要分别验收。</div><div class="src"><a href="https://arxiv.org/html/2612.48328v1">Shield-in-the-Loop 论文全文</a> · <a href="https://arxiv.org/abs/2612.48328">提交记录与研究边界</a></div></div>
+<div class="back"><p><a href="/ai-daily/">查看全部 AI 日报归档</a></p></div>
+</body></html>
